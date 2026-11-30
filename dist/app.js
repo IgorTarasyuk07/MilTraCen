@@ -12,7 +12,7 @@ const modeNames = {
 
 function read(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem('ovp.fire-prep.v1.' + key)) ?? fallback;
+    return JSON.parse(localStorage.getItem('ovp.fire-prep.v2.' + key)) ?? fallback;
   } catch {
     return fallback;
   }
@@ -20,7 +20,7 @@ function read(key, fallback) {
 
 function write(key, value) {
   try {
-    localStorage.setItem('ovp.fire-prep.v1.' + key, JSON.stringify(value));
+    localStorage.setItem('ovp.fire-prep.v2.' + key, JSON.stringify(value));
   } catch {
     // Training still works when browser storage is unavailable.
   }
@@ -93,10 +93,10 @@ function showMenu() {
     <section class="section" aria-labelledby="topics">
       <h2 id="topics">Тренировка по темам</h2>
       <div class="topics">
-        ${topics.map(({ id, title, pages }) => `
+        ${topics.map(({ id, title }) => `
           <button class="topic" data-start="${id}">
             <span class="topic-label">${title}</span>
-            <span class="topic-meta"><span>${pluralQuestions(questions.filter((question) => question.topic === id).length)}</span><span>стр. ${pages}</span></span>
+            <span class="topic-meta"><span>${pluralQuestions(questions.filter((question) => question.topic === id).length)}</span></span>
           </button>
         `).join('')}
       </div>
@@ -142,8 +142,7 @@ function start(mode) {
 }
 
 function sourceReference(question) {
-  const number = question.sourceNumber ? ` · № ${question.sourceNumber} в списке` : '';
-  return `PDF, стр. ${question.page}${number}.`;
+  return `PDF, стр. ${question.page} · № ${question.sourceNumber} в списке.`;
 }
 
 function showQuestion() {
