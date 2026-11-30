@@ -1,5 +1,6 @@
 const app = document.querySelector('#app');
 const examSize = Math.min(36, questions.length);
+const optionLetters = 'АБВГД';
 const bank = new Map(questions.map((question) => [question.id, question]));
 const topicNames = new Map(topics.map((topic) => [topic.id, topic.title]));
 const modeNames = {
@@ -31,22 +32,23 @@ let examDraft = read('exam', null);
 let attempt = null;
 let view = 'menu';
 
-function isOption(value) {
-  return Number.isInteger(value) && value >= 0 && value < 4;
+function validDraftItem(item) {
+  const count = bank.get(item?.id)?.options.length;
+  const isOption = (value) => Number.isInteger(value) && value >= 0 && value < count;
+  return count &&
+    Array.isArray(item.order) && item.order.length === count &&
+    item.order.every(isOption) && new Set(item.order).size === count &&
+    (item.answer === null || isOption(item.answer));
 }
 
 function restoreDraft(draft) {
   if (
     draft?.mode !== 'exam' ||
     !Array.isArray(draft.items) ||
-    draft.items.length !== examSize ||
-    !draft.items.every((item) =>
-      bank.has(item?.id) && Array.isArray(item.order) && item.order.length === 4 &&
-      item.order.every(isOption) && new Set(item.order).size === 4 &&
-      (item.answer === null || isOption(item.answer))
-    ) ||
-    new Set(draft.items.map(({ id }) => id)).size !== examSize ||
-    !Number.isInteger(draft.index) || draft.index < 0 || draft.index >= examSize
+    !draft.items.length || draft.items.length > examSize ||
+    !draft.items.every(validDraftItem) ||
+    new Set(draft.items.map(({ id }) => id)).size !== draft.items.length ||
+    !Number.isInteger(draft.index) || draft.index < 0 || draft.index >= draft.items.length
   ) {
     return null;
   }
@@ -128,7 +130,11 @@ function start(mode) {
   attempt = {
     mode,
     index: 0,
-    items: selected.map(({ id }) => ({ id, order: shuffle([0, 1, 2, 3]), answer: null })),
+    items: selected.map(({ id, options }) => ({
+      id,
+      order: shuffle(options.map((_, option) => option)),
+      answer: null,
+    })),
   };
   saveExam();
   showQuestion();
@@ -161,7 +167,7 @@ function showQuestion() {
           ${order.map((option, position) => {
             const style = checked && option === 0 ? 'correct' : checked && option === answer ? 'incorrect' : '';
             return `<button class="option ${style}" data-answer="${option}" aria-pressed="${answer === option}" ${checked ? 'disabled' : ''}>
-              <span class="letter" aria-hidden="true">${'АБВГ'[position]}</span><span>${question.options[option]}</span>
+              <span class="letter" aria-hidden="true">${optionLetters[position]}</span><span>${question.options[option]}</span>
             </button>`;
           }).join('')}
         </div>

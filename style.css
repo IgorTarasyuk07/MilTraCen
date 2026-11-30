@@ -46,7 +46,7 @@ button { font: inherit; cursor: pointer; }
 .hero :focus-visible, .top :focus-visible { outline-color: var(--accent); }
 .section { margin-top: 32px; }
 .section h2 { margin-bottom: 14px; }
-.topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.topics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .topic { text-align: left; min-height: 108px; padding: 17px; border: 1px solid var(--line); background: var(--card); border-radius: 13px; color: var(--ink); display: grid; align-content: space-between; gap: 12px; }
 .topic:hover { border-color: var(--blue); background: #f7fafb; }
 .topic-label { font-weight: 730; }
