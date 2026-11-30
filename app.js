@@ -141,6 +141,11 @@ function start(mode) {
   focusHeading();
 }
 
+function sourceReference(question) {
+  const number = question.sourceNumber ? ` · № ${question.sourceNumber} в списке` : '';
+  return `PDF, стр. ${question.page}${number}.`;
+}
+
 function showQuestion() {
   view = 'question';
   const { mode, items, index } = attempt;
@@ -172,7 +177,7 @@ function showQuestion() {
           }).join('')}
         </div>
         ${testing ? '' : `<div class="feedback" aria-live="polite">
-          ${checked ? `<strong>${answer === 0 ? 'Верно.' : 'Неверно.'}</strong> ${answer === 0 ? '' : `Правильный ответ: ${question.options[0]} `}PDF, стр. ${question.page}.` : ''}
+          ${checked ? `<strong>${answer === 0 ? 'Верно.' : 'Неверно.'}</strong> ${answer === 0 ? '' : `Правильный ответ: ${question.options[0]} `}${sourceReference(question)}` : ''}
         </div>`}
         <div class="row nav">
           <button class="btn light" data-action="previous" ${index === 0 ? 'disabled' : ''}>← Назад</button>
@@ -252,7 +257,7 @@ function finish() {
             return `<li><h3>${question.prompt}</h3>
               <p>${answer === null ? 'Без ответа' : `Твой ответ: ${question.options[answer]}`}</p>
               <p><strong>Правильный ответ:</strong> ${question.options[0]}</p>
-              <p>PDF, стр. ${question.page}</p></li>`;
+              <p>${sourceReference(question)}</p></li>`;
           }).join('')}
         </ul>` : ''}
     </section>`;
