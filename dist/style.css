@@ -77,6 +77,8 @@ progress::-moz-progress-bar { background: var(--blue); }
 .jump.answered { background: #dfebf4; }
 .jump[aria-current="step"] { border: 2px solid var(--blue); font-weight: 760; }
 .summary { display: grid; gap: 16px; }
+.exam-grade { color: var(--ink); font-size: 1.15rem; }
+.exam-grade strong { font-size: 1.5rem; }
 .review-section { display: grid; gap: 12px; scroll-margin-top: 20px; }
 .review-number { font-size: .84rem; font-weight: 700; }
 .review-answer { color: var(--red); }

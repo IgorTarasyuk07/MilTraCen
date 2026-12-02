@@ -237,12 +237,15 @@ function finish() {
   }
 
   const correct = items.length - incorrect.length;
+  const ratio = correct / items.length;
+  const grade = ratio >= 0.9 ? 5 : ratio >= 0.8 ? 4 : ratio >= 0.7 ? 3 : 2;
   view = 'summary';
   app.innerHTML = `
     <section class="summary">
       <p class="eyebrow">РЕЗУЛЬТАТ</p>
       <h1 tabindex="-1">${correct} из ${items.length}</h1>
       <p>Правильные ответы · ${Math.round(100 * correct / items.length)}%${skipped ? ` · Пропущено: ${skipped}` : ''}</p>
+      ${mode === 'exam' ? `<p class="exam-grade">Итоговая оценка: <strong>${grade}</strong></p>` : ''}
       <div class="actions">
         <button class="btn light" data-action="menu">В меню</button>
         ${incorrect.length ? `<button class="btn" data-action="review">Посмотреть ошибки (${incorrect.length})</button>` : ''}
