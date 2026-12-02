@@ -245,20 +245,25 @@ function finish() {
       <p>Правильные ответы · ${Math.round(100 * correct / items.length)}%${skipped ? ` · Пропущено: ${skipped}` : ''}</p>
       <div class="actions">
         <button class="btn light" data-action="menu">В меню</button>
+        ${incorrect.length ? `<button class="btn" data-action="review">Посмотреть ошибки (${incorrect.length})</button>` : ''}
         ${mode === 'mistakes' ? '' : `<button class="btn light" data-start="${mode}">Пройти ещё раз</button>`}
         ${mistakes.size ? `<button class="btn" data-start="mistakes">Повторить ошибки (${mistakes.size})</button>` : ''}
       </div>
       ${incorrect.length ? `
-        <h2>Разбор ошибок</h2>
-        <ul class="review">
-          ${incorrect.map(({ id, answer }) => {
-            const question = bank.get(id);
-            return `<li><h3>${question.prompt}</h3>
-              <p>${answer === null ? 'Без ответа' : `Твой ответ: ${question.options[answer]}`}</p>
-              <p><strong>Правильный ответ:</strong> ${question.options[0]}</p>
-              <p>${sourceReference(question)}</p></li>`;
-          }).join('')}
-        </ul>` : ''}
+        <section class="review-section" aria-labelledby="review-heading">
+          <h2 id="review-heading" tabindex="-1">Разбор ошибок (${incorrect.length})</h2>
+          <ol class="review">
+            ${items.map(({ id, answer }, index) => {
+              if (answer === 0) return '';
+              const question = bank.get(id);
+              return `<li><p class="review-number">Вопрос ${index + 1} из ${items.length} · № ${question.sourceNumber} в списке</p>
+                <h3>${question.prompt}</h3>
+                <p class="review-answer"><strong>Твой ответ:</strong> ${answer === null ? 'Нет ответа' : question.options[answer]}</p>
+                <p class="review-correct"><strong>Правильный ответ:</strong> ${question.options[0]}</p>
+                <p>${sourceReference(question)}</p></li>`;
+            }).join('')}
+          </ol>
+        </section>` : ''}
     </section>`;
   focusHeading();
 }
@@ -286,6 +291,12 @@ app.addEventListener('click', (event) => {
     attempt = examDraft;
     showQuestion();
     focusHeading();
+    return;
+  }
+  if (action === 'review' && view === 'summary') {
+    const heading = document.querySelector('#review-heading');
+    heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    heading.focus({ preventScroll: true });
     return;
   }
   if (view !== 'question') return;

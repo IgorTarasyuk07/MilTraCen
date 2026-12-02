@@ -77,6 +77,10 @@ progress::-moz-progress-bar { background: var(--blue); }
 .jump.answered { background: #dfebf4; }
 .jump[aria-current="step"] { border: 2px solid var(--blue); font-weight: 760; }
 .summary { display: grid; gap: 16px; }
+.review-section { display: grid; gap: 12px; scroll-margin-top: 20px; }
+.review-number { font-size: .84rem; font-weight: 700; }
+.review-answer { color: var(--red); }
+.review-correct { color: var(--green); }
 .review { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .review li { padding: 13px; border: 1px solid var(--line); border-radius: 8px; }
 .review p { margin-top: 5px; }
